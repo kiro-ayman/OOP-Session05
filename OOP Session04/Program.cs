@@ -9,86 +9,43 @@ namespace OOP_Session04
         {
             #region part 1
             #region Q1
-            //a) it is hiding impelmentation details and show only essintial features 
-            //b) brcause it reduse complexity and improve mentinance and improve security and promotes flexibility and reuse
+            //a) value type : actual value will copid |||| reference type : will copy the address of the value
+            //b) no its copy reference of the abject so we have to names carry same address of object
+            //c) copy object you copy values inside object while copy reference you copy address of object
             #endregion
             #region Q2
-            //a) abstract : can have field    | can use any access modifier | inherit one class
-            //   interface: can't have fieald | members public only         | implement any interface 
+            //a) shallow copy : ceriate nwe obj and copy value type fields only while reference type fields will copy address only
 
-            //b) abstract : when classes have common proberty and functions |classes have relation 
-            //   interface: when classes ar not related woith inheritance | when you want class to implement multuible contracts | diffrent classes want to implement same function 
+            //b) deep copy : create new obj and copy value type fields and reference type fields as well 
 
-            //c) abstract : class inherit from one abstract class only 
-            //   interface: class can implement many interfaces
+            //c) they will point to same object in memory so if you change value of one object it will affect the other object as well
+
+            //d) they will ceriate new object and copy values inside refrence type fields as well so if you change value of one object it will not affect the other object as well
+
+            // e) when an object contains reference type fields such as arrays or other objects that need to be modified independently without affecting the original object
+            #endregion
+            #region Q3
+            //a)static members are shared among all instances of a class, while instance members are unique to each instance of a class
+            //b) static methods can be called without creating an instance of the class we use it wjen we need to make method shared all over instances and it can't access instance members of the class
+            //c) static constructor initializes static members of a class It executes automatically once before the class is first used
+            //d) static class is a class that can only contain static members and cannot be instantiated 
+            #endregion
+            #region Q4
+            //a) extention method : it allow you to add new methods to existing types without modifying the original type or creating a new derived type
+            //b) this 
+            //c) static class
+            //d) static 
+            //e) no
+            #endregion
+            #region Q5
+            //a) allow you to split class definationinto multiple files
+            //b) to organize large classes
+            //c) method declaration and implementation can be in different files
+            //d)nothing happen compiler remove decleration and all calls of it in compilation time
             #endregion
             #endregion
 
-            #region part 2
-            // a.b.c
-            DeliveryAddress destination = new DeliveryAddress("city", "street", 123);
-            StandardShipment s1 = new StandardShipment("SH001", "Laptop", 2, 15m, destination);
 
-            ExpressShipment s2 = new ExpressShipment("SH002", "Phone", 1, 25m, destination, 30m);
-
-            InternationalShipment s3 = new InternationalShipment("SH003", "Computer", 5, 40m, destination,"Germany", 100m);
-
-            DeliveryCenter center = new DeliveryCenter();
-
-            //d
-            center.AddShipment(s1);
-            center.AddShipment(s2);
-            center.AddShipment(s3);
-
-            //e
-          
-            center.PrintAllShipments();
-
-            //f
-            Console.WriteLine("==========================================");
-            Console.WriteLine("Tracking Status");
-            center.PrintTrackingStatuses();
-
-            //g
-
-            Console.WriteLine("==========================================");
-            Console.WriteLine("Insurance");
-
-            center.PrintInsurance();
-            Console.WriteLine("==========================================");
-
-
-            //h
-            Console.WriteLine("tracing status again from main");
-
-            ITrackable[] trackableShipments =
-            {
-                s1,
-                s2,
-                s3
-            };
-
-            foreach (ITrackable item in trackableShipments)
-            {
-                Console.WriteLine(item.GetTrackingStatus());
-            }
-
-            //i
-            Console.WriteLine("==========================================");
-            Console.WriteLine("Insurance again from main");
-
-            IInsurable[] insurableShipments =
-            {
-                s1,
-                s2,
-                s3
-            };
-
-            foreach (IInsurable item in insurableShipments)
-            {
-                Console.WriteLine(item.CalculateInsurance());
-            }
-            #endregion
         }
     }
 }
