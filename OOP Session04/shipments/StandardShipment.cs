@@ -19,7 +19,6 @@ namespace OOP_Session04.shipments
 
         public override void PrintShipment()
         {
-            Console.WriteLine("----------------------------");
             Console.WriteLine($"Tracking Code: {TrackingCode}");
             Console.WriteLine($"Description: {Discription}");
             Console.WriteLine($"Weight: {Weight}");
@@ -27,7 +26,6 @@ namespace OOP_Session04.shipments
 
             Console.WriteLine($"estimated cost: {EstimatedCost}");
 
-            Console.WriteLine("----------------------------");
 
         }
 

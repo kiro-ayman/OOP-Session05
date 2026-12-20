@@ -4,7 +4,7 @@ using System.Text;
 
 namespace OOP_Session04.shipments
 {
-    internal abstract class Shipment
+    internal  class Shipment
     {
         #region fields
         string _trackingCode;
@@ -12,6 +12,7 @@ namespace OOP_Session04.shipments
         double _weight;
         decimal _deliveryFee;
         DeliveryAddress _destination;
+        static int TotalShipmentsCreated = 0;
         #endregion
 
 
@@ -41,18 +42,29 @@ namespace OOP_Session04.shipments
 
         public DeliveryAddress Destination
         {
+            get { return _destination; }
 
-            get { return new DeliveryAddress(_destination.City, _destination.Street, _destination.BuildingNumber); }
-
+            set
+            {
+                if (value != null)
+                    _destination = value;
+            }
         }
 
-        public abstract decimal EstimatedCost { get; }
+        public virtual decimal EstimatedCost { get; }
+
 
 
         #endregion
 
 
         #region constructor
+         static Shipment()
+        {
+            TotalShipmentsCreated = 0;
+
+            Console.WriteLine("Shipment System Initialized");
+        }
 
         public Shipment(string trackingCode)
         {
@@ -60,6 +72,7 @@ namespace OOP_Session04.shipments
             _discription = "Unknown";
             _weight = 1;
             _deliveryFee = 50;
+            TotalShipmentsCreated++;
         }
 
         public Shipment(string trackingCode, string discription, double weight, decimal deliveryFee, DeliveryAddress destination)
@@ -82,6 +95,7 @@ namespace OOP_Session04.shipments
             Discription = discription;
             Weight = weight;
             DeliveryFee = deliveryFee;
+            TotalShipmentsCreated++;
 
         }
         #endregion
@@ -104,7 +118,35 @@ namespace OOP_Session04.shipments
             if (newWeight > 0 && extraWeight > 0)
                 Weight = newWeight + extraWeight;
         }
-        public abstract void PrintShipment();
+        public virtual void PrintShipment()
+        {
+            Console.WriteLine($"Tracking Code: {this.TrackingCode}");
+            Console.WriteLine($"Description: {this.Discription}");
+            Console.WriteLine($"Weight: {this.Weight}");
+            Console.WriteLine($"Delivery Fee: {this.DeliveryFee}");
+            Console.WriteLine($"Destination: {this.Destination}");
+        }
+
+        public Shipment Copyshipment()
+        {
+            return new Shipment(this.TrackingCode, this.Discription, this.Weight, this.DeliveryFee, this.Destination);
+        }
+
+        public Shipment ShallowCopy()
+        {
+            return (Shipment)this.MemberwiseClone();
+        }
+
+        public Shipment DeepCopy()
+        {
+            DeliveryAddress newDeliveryAddress = new DeliveryAddress(this.Destination.City, this.Destination.Street, this.Destination.BuildingNumber);
+            return new Shipment(this.TrackingCode, this.Discription, this.Weight, this.DeliveryFee, newDeliveryAddress);
+        }
+
+        public static int GetTotalShipmentsCreated()
+        {
+            return TotalShipmentsCreated;
+        }
         #endregion
     }
 }

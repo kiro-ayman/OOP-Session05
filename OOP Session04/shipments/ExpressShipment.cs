@@ -24,7 +24,6 @@ namespace OOP_Session04.shipments
         }
         public override void PrintShipment()
         {
-            Console.WriteLine("----------------------------");
             Console.WriteLine($"Tracking Code: {TrackingCode}");
             Console.WriteLine($"Description: {Discription}");
             Console.WriteLine($"Weight: {Weight}");
@@ -33,13 +32,12 @@ namespace OOP_Session04.shipments
             Console.WriteLine($"Estimated Cost: {EstimatedCost}");
             Console.WriteLine($"Extra Fee: {ExtraFee}");
 
-            Console.WriteLine("----------------------------");
 
         }
 
         public string GetTrackingStatus()
         {
-            return $"Shipment  {TrackingCode} is been delivered.";
+            return $"Shipment {TrackingCode} is been delivered.";
         }
 
         public  decimal CalculateInsurance()

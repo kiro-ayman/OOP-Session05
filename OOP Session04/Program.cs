@@ -44,7 +44,142 @@ namespace OOP_Session04
             //d)nothing happen compiler remove decleration and all calls of it in compilation time
             #endregion
             #endregion
+            #region part2 
+            
+                DeliveryUtilities.PrintSystemTitle();
 
+                Console.WriteLine("Creating Shipments...");
+                DeliveryUtilities.PrintSeparator();
+
+                var address1 = new DeliveryAddress ("Cairo","noza",123);
+                var address2 = new DeliveryAddress("Giza","helioplis",456);
+                var address3 = new DeliveryAddress("Alexandria","qala",789);
+
+                Shipment shipment1 = new StandardShipment(
+                    "SH001", "Standard delivery", 3, 100m, address1);
+
+                Shipment shipment2 = new ExpressShipment(
+                    "SH002", "Express delivery", 2, 150m, address2, 50m);
+
+                Shipment shipment3 = new InternationalShipment(
+                    "SH003", "International delivery", 8, 300m,
+                    address3, "UAE", 100m);
+
+                Console.WriteLine("Standard Shipment Created");
+                Console.WriteLine("Express Shipment Created");
+                Console.WriteLine("International Shipment Created");
+
+                Console.WriteLine(
+                    $"\nTotal Shipments Created : " +
+                    $"{Shipment.GetTotalShipmentsCreated()}");
+
+                DeliveryUtilities.PrintSeparator();
+                Console.WriteLine("Object Copying");
+                DeliveryUtilities.PrintSeparator();
+
+                Shipment assignedShipment = shipment1;
+
+                Console.WriteLine(
+                    $"Original Shipment  : {shipment1.TrackingCode}");
+
+                Console.WriteLine(
+                    $"Assigned Shipment  : {assignedShipment.TrackingCode}");
+
+                Console.WriteLine(
+                    $"Same Object : {ReferenceEquals(shipment1, assignedShipment)}");
+
+                DeliveryUtilities.PrintSeparator();
+                Console.WriteLine("Shallow Copy");
+                DeliveryUtilities.PrintSeparator();
+
+                Shipment shallowCopy = shipment1.ShallowCopy();
+
+                Console.WriteLine(
+                    $"Original Shipment Address : {shipment1.Destination.City}");
+
+                Console.WriteLine(
+                    $"Copied Shipment Address   : {shallowCopy.Destination.City}");
+
+                Console.WriteLine("\nChanging copied shipment address...");
+
+                shallowCopy.Destination.City = "Giza";
+
+                Console.WriteLine(
+                    $"Original Shipment Address : {shipment1.Destination.City}");
+
+                Console.WriteLine(
+                    $"Copied Shipment Address   : {shallowCopy.Destination.City}");
+
+                Console.WriteLine(
+                    $"Same DeliveryAddress Object : " +
+                    $"{ReferenceEquals(shipment1.Destination, shallowCopy.Destination)}");
+
+                shipment1.Destination.City = "Cairo";
+
+                DeliveryUtilities.PrintSeparator();
+                Console.WriteLine("Deep Copy");
+                DeliveryUtilities.PrintSeparator();
+
+                Shipment deepCopy = shipment1.DeepCopy();
+
+                Console.WriteLine(
+                    $"Original Shipment Address : {shipment1.Destination.City}");
+
+                Console.WriteLine(
+                    $"Copied Shipment Address   : {deepCopy.Destination.City}");
+
+                Console.WriteLine("\nChanging copied shipment address...");
+
+                deepCopy.Destination.City = "Giza";
+
+                Console.WriteLine(
+                    $"Original Shipment Address : {shipment1.Destination.City}");
+
+                Console.WriteLine(
+                    $"Copied Shipment Address   : {deepCopy.Destination.City}");
+
+                Console.WriteLine(
+                    $"Same DeliveryAddress Object : " +
+                    $"{ReferenceEquals(shipment1.Destination, deepCopy.Destination)}");
+
+                DeliveryUtilities.PrintSeparator();
+                Console.WriteLine("Extension Methods");
+                DeliveryUtilities.PrintSeparator();
+
+                Console.WriteLine(shipment1.GetSummary());
+                Console.WriteLine(shipment2.GetSummary());
+                Console.WriteLine(shipment3.GetSummary());
+
+                Console.WriteLine();
+
+                Console.WriteLine(
+                    $"{shipment1.TrackingCode} Is Delivered : " +
+                    $"{shipment1.IsDelivered()}");
+
+                Console.WriteLine(
+                    $"{shipment3.TrackingCode} Is Delivered : " +
+                    $"{shipment3.IsDelivered()}");
+
+          
+
+                DeliveryUtilities.PrintSeparator();
+                Console.WriteLine("Static Utilities");
+                DeliveryUtilities.PrintSeparator();
+
+                DeliveryUtilities.PrintSystemTitle();
+
+                Console.WriteLine(
+                    $"Total Shipments Created : " +
+                    $"{Shipment.GetTotalShipmentsCreated()}");
+
+
+              
+
+                DeliveryUtilities.PrintSeparator();
+                Console.WriteLine("Assignment Completed!");
+                DeliveryUtilities.PrintSeparator();
+            
+            #endregion
 
         }
     }
